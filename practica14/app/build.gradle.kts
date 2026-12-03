@@ -49,6 +49,7 @@ dependencies {
     implementation(libs.play.services.location)
     implementation(libs.room.runtime)
     implementation (libs.room.ktx)
+    kapt(libs.room.compiler)
     implementation(libs.material.icons.extended)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
