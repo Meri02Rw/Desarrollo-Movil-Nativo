@@ -28,6 +28,7 @@ fun WorkManagerScreen() {
     // Guardamos el ID de la tarea actual para monitorear su estado 
     var workId by remember { mutableStateOf<UUID?>(null) }
     var requiereInternet by remember { mutableStateOf(false) }
+    var requiereCarga by remember { mutableStateOf(false) }
 
     // Solicitamos permiso de notificaciones
     val permisoLauncher = rememberLauncherForActivityResult(
@@ -148,6 +149,22 @@ fun WorkManagerScreen() {
                 )
             }
 
+            // Switch para configurar la restricción (Constraint) de cargado
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = "Solo mientras está cargando",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Switch(
+                    checked = requiereCarga,
+                    onCheckedChange = { requiereCarga = it }
+                )
+            }
+
             HorizontalDivider()
 
             // Botón 1: Tarea única (OneTimeWorkRequest)
@@ -158,6 +175,7 @@ fun WorkManagerScreen() {
                         .setRequiredNetworkType(
                             if (requiereInternet) NetworkType.CONNECTED else NetworkType.NOT_REQUIRED
                         )
+                        .setRequiresCharging(requiereCarga)
                         .build()
 
                     val datosEntrada = workDataOf("NOMBRE_ARCHIVO" to "fotos_practical6.zip")
